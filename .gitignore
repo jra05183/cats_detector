@@ -219,3 +219,5 @@ Thumbs.db
 .DS_Store
 cours/*.pptx
 cours/*.pdf
+# TP 5 : STL-10 (~2,6 Go), telecharge par les scripts, jamais dans le depot
+data/stl10/

@@ -90,6 +90,34 @@ Chaque run écrit dans `runs/<run_name>/` (`metrics.csv`, `curves.png`, matrices
 
 Sans TensorBoard (serveur distant sans redirection de port), ouvrir `curves.png` et `metrics.csv`.
 
+### TP 5 — Supervisé, semi-supervisé, auto-supervisé
+
+Fil rouge : la même tâche (chat / pas chat), le même test (`data/test_images`), et une question : **combien de labels faut-il, et peut-on s'en passer en partie ?** Chaque séance ajoute une façon d'utiliser les images sans label.
+
+| Séance | Squelette (`code_tp/TP_5/`) | Corrigé (`code_complet/TP_5/`) | Idée |
+|--------|------------------------------|---------------------------------|------|
+| A | `TP_pytorch_5a_label_efficiency.py` (3 TODO) | `…5a_label_efficiency_full.py` | Supervisé : accuracy en fonction du nombre de labels (5 à 60), 10 tirages |
+| B | `TP_pytorch_5b_pseudo_labels.py` (3 TODO) | `…5b_pseudo_labels_full.py` | Semi-supervisé : pseudo-labels, seuil de confiance, erreurs ajoutées |
+| C | `TP_pytorch_5c_rotation_pretext.py` (3 TODO) | `…5c_rotation_pretext_full.py` | Auto-supervisé : prédire la rotation (0/90/180/270°) sans aucun label |
+| C | `TP_pytorch_5d_ssl_vs_scratch.py` (3 TODO) | `…5d_ssl_vs_scratch_full.py` | Ce réseau aide-t-il quand on a peu de labels, comparé à un départ aléatoire ? |
+| Bonus | `TP_pytorch_5e_n2v_dae.py` (3 TODO) | `…5e_n2v_dae_full.py` | Débruitage Noise2Void (sans image propre) contre DAE (avec image propre) |
+
+Les fonctions communes (lecture de STL-10, features, tête linéaire) sont dans `code_tp/utils/tp5_common.py` (rien à compléter).
+
+**STL-10** sert de réserve d'images supplémentaires (B : images « non étiquetées » ; C et bonus : images pour apprendre sans label). Il est **téléchargé automatiquement au premier lancement** dans `data/stl10/` (~2,6 Go, ignoré par git) : le dépôt reste petit. Les scripts n'en lisent que quelques milliers d'images.
+
+```bash
+cd code_complet/TP_5
+python TP_pytorch_5a_label_efficiency_full.py          # ~1 min      -> plots/tp5_label_efficiency.png
+python TP_pytorch_5b_pseudo_labels_full.py             # ~1 min      -> plots/tp5_pseudo_labels.png
+python TP_pytorch_5b_pseudo_labels_full.py --n-labeled 10   # moins de labels : plus de marge de progression
+python TP_pytorch_5c_rotation_pretext_full.py          # ~8 min CPU  -> models/tp5_rotnet_encoder.pth
+python TP_pytorch_5d_ssl_vs_scratch_full.py            # ~5-10 min   -> plots/tp5_ssl_vs_scratch.png
+python TP_pytorch_5e_n2v_dae_full.py                   # ~2 min      -> plots/tp5_n2v_grille.png, plots/tp5_psnr.csv
+```
+
+Les scripts C (5c) et bonus (5e) ont une option `--quick` (essai de 1 à 2 min) ; `--help` liste les autres options. Les durées sont mesurées sur un poste à 30 cœurs CPU : prévoir plus sur un portable (la séance C est la plus longue ; réduire `--n-images` ou `--epochs`).
+
 ## Support de cours
 
 - Le support de cours est distribué séparément (il n'est pas dans le dépôt).
